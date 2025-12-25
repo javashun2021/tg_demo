@@ -27,7 +27,7 @@ public class ReminderMessageHandler {
         return SendMessage
                 .builder()
                 .chatId(chatId)
-                .text("Через сколько напомнить?")
+                .text("多久后提醒？")
                 .replyMarkup(InlineKeyboardMarkup.builder()
                         .keyboardRow(new InlineKeyboardRow(
                                 reminderButton(10, reminderId),
@@ -42,7 +42,7 @@ public class ReminderMessageHandler {
         String data = reminderToJson(new ReminderData(seconds, id));
         return InlineKeyboardButton
                 .builder()
-                .text(String.format("%s секунд", seconds))
+                .text(String.format("%s 秒", seconds))
                 .callbackData(data)
                 .build();
     }

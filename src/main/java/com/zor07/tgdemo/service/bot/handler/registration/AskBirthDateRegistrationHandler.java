@@ -29,13 +29,13 @@ public class AskBirthDateRegistrationHandler implements RegistrationHandler {
             clientService.save(client);
             return SendMessage.builder()
                     .chatId(chatId)
-                    .text("Круто! Осталось ввести только твой email ;")
+                    .text("太棒了！只剩下输入你的邮箱了")
                     .build();
         } catch (DateTimeParseException e) {
             return SendMessage
                     .builder()
                     .chatId(chatId)
-                    .text("Воу... Чет не очень похоже на дату...Попробуй еще раз в формате DD.MM.YYYY")
+                    .text("哇……这看起来不像日期……再试一次，请使用格式 DD.MM.YYYY")
                     .build();
         }
     }

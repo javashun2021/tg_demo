@@ -57,7 +57,7 @@ public class ReminderBot implements LongPollingSingleThreadUpdateConsumer {
                         client.setName(name);
                         client.setRegistrationState(RegistrationState.ASK_BIRTHDATE.name());
                         message = createTextMessage(
-                                String.format("Приятно познакомиться! Введи плз дату рождения в формате DD.MM.YYYY"),
+                                "很高兴认识你！请输入出生日期，格式为 DD.MM.YYYY",
                                 chatId
                         );
                         break;
@@ -70,11 +70,11 @@ public class ReminderBot implements LongPollingSingleThreadUpdateConsumer {
                             client.setBirthday(birthDate);
                             client.setRegistrationState(RegistrationState.ASK_EMAIL.name());
                             message = createTextMessage(
-                                    "Круто! Осталось ввести только твой email ;)", chatId
+                                    "太棒了！只剩下输入你的邮箱了 😉", chatId
                             );
                         } catch (DateTimeParseException e) {
                             message = createTextMessage(
-                                    "Воу... Чет не очень похоже на дату...Попробуй еще раз в формате DD.MM.YYYY", chatId
+                                    "哇……这看起来不像日期……请按 DD.MM.YYYY 格式再试一次", chatId
                             );
                         }
                         break;
@@ -85,11 +85,11 @@ public class ReminderBot implements LongPollingSingleThreadUpdateConsumer {
                             client.setEmail(email);
                             client.setRegistrationState(RegistrationState.REGISTERED.name());
                             message = createTextMessage(
-                                    "Все! Теперь мы знакомы. Если надо что-то напомнить - просто чиркани, лапуля", chatId
+                                    "好了！现在我们认识了，如果需要提醒什么——随时告诉我，小可爱 😉", chatId
                             );
                         } else {
                             message = createTextMessage(
-                                    "То, что ты ввел не очень похоже на мыло( Давай еще разок...", chatId
+                                    "你输入的看起来不像邮箱 😅，再试一次吧……", chatId
                             );
                         }
                         break;
@@ -98,8 +98,7 @@ public class ReminderBot implements LongPollingSingleThreadUpdateConsumer {
                     case REGISTERED: {
                         if ("/start".equals(messageText)) {
                             message = createTextMessage(
-                                    "Привет! Я помогу тебе не забыть важные вещи. Просто напиши о чем тебе нужно напомнить.",
-                                    chatId
+                                    "你好！我会帮你记住重要的事情。只需告诉我你需要提醒什么。", chatId
                             );
 
                         } else {
@@ -108,7 +107,7 @@ public class ReminderBot implements LongPollingSingleThreadUpdateConsumer {
                             message = SendMessage // Создаем объект сообщения
                                     .builder()
                                     .chatId(chatId)
-                                    .text("Через сколько напомнить?")
+                                    .text("多久后提醒？")
                                     .replyMarkup(InlineKeyboardMarkup.builder()
                                             .keyboardRow(new InlineKeyboardRow(
                                                     reminderButton(10, id),
@@ -121,7 +120,7 @@ public class ReminderBot implements LongPollingSingleThreadUpdateConsumer {
                         break;
                     }
                     default: {
-                        message = createTextMessage("Какая-то ошибка, попробуй перезапустить бота", chatId);
+                        message = createTextMessage("出现了一些错误，请尝试重启机器人", chatId);
                     }
                 }
                 if (registrationState != RegistrationState.REGISTERED) {
@@ -133,7 +132,7 @@ public class ReminderBot implements LongPollingSingleThreadUpdateConsumer {
                 client.setChatId(chatId);
                 client.setRegistrationState(RegistrationState.ASK_NAME.name());
                 clientService.save(client);
-                message = createTextMessage("Давайте познакомимся, я бот, а вас как зовут?", chatId);
+                message = createTextMessage("让我们认识一下，我是机器人，你叫什么名字？", chatId);
             }
 
             try {
@@ -152,7 +151,7 @@ public class ReminderBot implements LongPollingSingleThreadUpdateConsumer {
                 @Override
                 public void run() {
                     SendMessage reminderMessage = createTextMessage(
-                            String.format("Напомнить: %s", reminderText),
+                            String.format("提醒你：%s", reminderText),
                             chatId
                     );
                     try {
@@ -204,7 +203,7 @@ public class ReminderBot implements LongPollingSingleThreadUpdateConsumer {
         String data = reminderToJson(new ReminderData(seconds, id));
         return InlineKeyboardButton
                 .builder()
-                .text(String.format("%s секунд", seconds))
+                .text(String.format("%s 秒", seconds))
                 .callbackData(data)
                 .build();
     }

@@ -10,7 +10,7 @@ public class StartMessageHandler  {
         return SendMessage
                 .builder()
                 .chatId(chatId)
-                .text("Привет! Я помогу тебе не забыть важные вещи. Просто напиши о чем тебе нужно напомнить.")
+                .text("你好！我会帮你记住重要的事情。只需告诉我你需要提醒什么。")
                 .build();
     }
 }

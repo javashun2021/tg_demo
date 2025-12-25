@@ -23,7 +23,7 @@ public class AskNameRegistrationHandler implements RegistrationHandler {
         return SendMessage
                 .builder()
                 .chatId(chatId)
-                .text("Приятно познакомиться! Введи плз дату рождения в формате DD.MM.YYYY")
+                .text("很高兴认识你！请你输入出生日期，格式为 DD.MM.YYYY")
                 .build();
 
     }

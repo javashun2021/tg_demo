@@ -23,7 +23,7 @@ public class InitRegistrationHandler implements RegistrationHandler {
         return SendMessage
                 .builder()
                 .chatId(chatId)
-                .text("Давайте познакомимся, я бот, а вас как зовут?")
+                .text("让我们认识一下，我是机器人，你叫什么名字？")
                 .build();
 
     }

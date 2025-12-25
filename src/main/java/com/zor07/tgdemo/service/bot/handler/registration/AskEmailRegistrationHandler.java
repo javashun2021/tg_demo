@@ -28,12 +28,12 @@ public class AskEmailRegistrationHandler implements RegistrationHandler {
             clientService.save(client);
             return SendMessage.builder()
                     .chatId(chatId)
-                    .text("Все! Теперь мы знакомы. Если надо что-то напомнить - просто чиркани, лапуля")
+                    .text("好了！我们现在认识了。如果需要提醒什么——随时告诉我，小可爱\uD83D\uDE09")
                     .build();
         } else {
             return SendMessage.builder()
                     .chatId(chatId)
-                    .text("То, что ты ввел не очень похоже на мыло( Давай еще разок...")
+                    .text("你输入的看起来不像邮箱（邮箱地址）\uD83D\uDE05，再试一次吧……")
                     .build();
         }
     }

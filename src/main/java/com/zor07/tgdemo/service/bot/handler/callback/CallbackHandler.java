@@ -41,7 +41,7 @@ public class CallbackHandler {
                 SendMessage reminderMessage =  SendMessage
                         .builder()
                         .chatId(chatId)
-                        .text(String.format("Напомнить: %s", reminderText))
+                        .text(String.format("提醒我: %s", reminderText))
                         .build();
                 messageSender.sendMessage(reminderMessage);
             }
@@ -50,7 +50,7 @@ public class CallbackHandler {
         return  SendMessage
                 .builder()
                 .chatId(chatId)
-                .text(String.format("Принято. Напомнить: %s, через %s секунд", reminderText, seconds))
+                .text(String.format("已收到。将在 %s 秒后提醒你：%s", reminderText, seconds))
                 .build();
     }
 
